@@ -1,0 +1,38 @@
+# MapReduce / word-count run artifacts (shared FS temp files)
+mrtmp.*
+diff.out
+
+# Go build & test
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+coverage.html
+vendor/
+
+# Python (experiments/)
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+overview.txt
+template.txt
+design.txt
+implementation.txt
+# OS
+.DS_Store
+Thumbs.db

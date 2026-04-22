@@ -1,0 +1,53 @@
+CS345 — MapReduce experiment (sequential word count)
+======================================================
+
+For submission: put this file plus experiments/experiment_plot.png into one PDF.
+(Teammate: insert the image on page 1, this text on page 2; fill bracketed items.)
+
+---
+Setup
+---
+Program: go run main/wc.go master sequential <inputs...>
+Input: n files, each exactly 256 KiB (first 256 KiB of main/pg-huckleberry_finn.txt), n in {1,2,4,8}.
+Total input size = n * (256 KiB).
+Timing: 1 warmup + 3 runs per point; reported time = median wall-clock (seconds).
+
+---
+Results (auto-filled by experiments/run_experiment.py)
+---
+  n_files    total_bytes    time_median_s
+  -------    -----------    -------------
+        1         262144           0.2825
+        2         524288           0.4720
+        4        1048576           0.8264
+        8        2097152           1.5580
+
+---
+Plot
+---
+File: experiments/experiment_plot.png
+Title: Sequential MapReduce word count: input size vs. execution time
+X-axis: Total input size (MiB)
+Y-axis: Wall-clock time (s)
+
+---
+Written answers (≤ half page; edit for your group’s design doc)
+---
+
+(1) Cost structure
+The curve is approximately linear (time grows with total input). On this run, 1 vs 8 files
+(0.25 MiB vs 2.00 MiB) gave 0.282s vs 1.558s — time ratio 5.52 for 8x input (perfect linear scaling would be 8.0). That matches a
+sequential pipeline: each map reads one file and writes intermediates; reduce/merge scale
+with output. Deviation from 8.0 reflects fixed costs (startup, merge) and measurement noise.
+
+(2) Design document (replace with YOUR section title and quote)
+Our design document describes the sequential pipeline in: “[PUT SECTION TITLE HERE]”.
+That section says: “[ONE SENTENCE FROM YOUR DESIGN DOC]”.
+The plot matches it because map tasks run strictly one after another, then reduce tasks one
+after another, so total time grows with the sum of per-file map work plus reduce work, not
+like a fixed-time parallel run.
+
+(3) Project 1.2 (distributed)
+We expect multiple workers to run map tasks concurrently, so wall time may grow more
+slowly with input size until limited by the slowest task, reduce skew, RPC cost, or the
+merge step. New costs: worker registration, network transfer, and retries.
